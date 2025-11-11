@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Grow Daily - A stress-free daily self-development tracker">
+    <title>Grow Daily | Your Daily Growth Companion</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <!-- Background Decoration -->
+    <div class="bg-decoration"></div>
+    
+    <!-- Main Container -->
+    <div class="container">
+        
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🌱</span>
+                    <h1>Grow Daily</h1>
+                </div>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+            
+            <!-- Daily Greeting -->
+            <div class="greeting" id="greeting">
+                Good morning! Let's grow today 🌟
+            </div>
+        </header>
+
+        <!-- Motivational Quote Section -->
+        <section class="quote-section" id="quoteSection">
+            <div class="quote-card">
+                <div class="quote-icon">💬</div>
+                <p class="quote-text" id="quoteText">Loading inspiration...</p>
+                <p class="quote-author" id="quoteAuthor"></p>
+                <div class="quote-actions">
+                    <button class="quote-btn" id="newQuoteBtn" title="New quote">
+                        <span>🔄</span> New Quote
+                    </button>
+                    <button class="quote-btn" id="copyQuoteBtn" title="Copy quote">
+                        <span>📋</span> Copy
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Progress Section -->
+        <section class="progress-section">
+            <div class="progress-card">
+                <div class="progress-header">
+                    <h2>Today's Progress</h2>
+                    <span class="progress-percentage" id="progressPercentage">0%</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                <div class="progress-stats">
+                    <div class="stat">
+                        <span class="stat-value" id="completedCount">0</span>
+                        <span class="stat-label">Completed</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value" id="totalCount">0</span>
+                        <span class="stat-label">Total Tasks</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value" id="streakCount">0</span>
+                        <span class="stat-label">Day Streak 🔥</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Habit Tracker Section -->
+        <section class="habits-section">
+            <div class="habits-header">
+                <h2>Daily Habits</h2>
+                <button class="add-habit-btn" id="addHabitBtn">
+                    <span class="btn-icon">➕</span> Add Habit
+                </button>
+            </div>
+
+            <!-- Category Filter -->
+            <div class="category-filter" id="categoryFilter">
+                <button class="filter-btn active" data-category="all">All</button>
+                <button class="filter-btn" data-category="Study">📚 Study</button>
+                <button class="filter-btn" data-category="Gym">💪 Gym</button>
+                <button class="filter-btn" data-category="Walk">🚶 Walk</button>
+                <button class="filter-btn" data-category="Meditation">🧘 Meditation</button>
+            </div>
+
+            <!-- Habits List -->
+            <div class="habits-list" id="habitsList">
+                <!-- Habits will be dynamically inserted here -->
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState">
+                <div class="empty-icon">🌱</div>
+                <h3>No habits yet</h3>
+                <p>Start your growth journey by adding your first habit!</p>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Add/Edit Habit Modal -->
+    <div class="modal" id="habitModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Habit</h2>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <form id="habitForm">
+                <div class="form-group">
+                    <label for="habitName">Habit Name</label>
+                    <input 
+                        type="text" 
+                        id="habitName" 
+                        placeholder="e.g., Morning workout" 
+                        required
+                        maxlength="50"
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="habitCategory">Category</label>
+                    <select id="habitCategory" required>
+                        <option value="">Select a category</option>
+                        <option value="Study">📚 Study</option>
+                        <option value="Gym">💪 Gym</option>
+                        <option value="Walk">🚶 Walk</option>
+                        <option value="Meditation">🧘 Meditation</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="saveBtn">
+                        <span id="saveBtnText">Add Habit</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Celebration Toast -->
+    <div class="toast" id="celebrationToast">
+        <div class="toast-content">
+            <span class="toast-icon">🎉</span>
+            <span class="toast-message">Amazing! All tasks completed!</span>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Made with 💚 for your daily growth | <a href="https://github.com/yourusername/grow-daily" target="_blank">GitHub</a></p>
+    </footer>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+</html>
